@@ -1,61 +1,170 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Water Prediction ML Web App</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Cleanliness Prediction ML Web App</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+<body style="background-image: url('{{ url_for('static', filename='ddd.png') }}');">
+    <div class="page-wrapper">
+        <header class="brand-header">
+            <img class="brand-logo" src="{{ url_for('static', filename='wail.png') }}" alt="Water Cleanliness Prediction Logo">
+        </header>
 
-<body style="background-image: url('{{ url_for('static', filename='ddd.png') }}')">
-    <div style="text-align:left;"><img style="width: 35em;" src="{{ url_for('static', filename='wail.png') }}"></div>
-</body>
-<body>
-    <h1>Enter Parameters</h1>
-    <form action="/predict" method="post">
-        <label for="ph">pH value:</label>
-        <input type="text" id="ph" name="ph"><br><br>
-        <label for="iron">Iron value:</label>
-        <input type="text" id="iron" name="iron"><br><br>
-        <label for="nitrate">Nitrate value:</label>
-        <input type="text" id="nitrate" name="nitrate"><br><br>
-        <label for="chloride">Chloride value:</label>
-        <input type="text" id="chloride" name="chloride"><br><br>
-        <label for="lead">Lead value:</label>
-        <input type="text" id="lead" name="lead"><br><br>
-        <label for="zinc">Zinc value:</label>
-        <input type="text" id="zinc" name="zinc"><br><br>
-        <label for="color">Colour of water:</label>
-        <input type="text" id="color" name="color"><br><br>
-        <label for="turbidity">Turbidity value:</label>
-        <input type="text" id="turbidity" name="turbidity"><br><br>
-        <label for="fluoride">Fluoride value:</label>
-        <input type="text" id="fluoride" name="fluoride"><br><br>
-        <label for="copper">Copper value:</label>
-        <input type="text" id="copper" name="copper"><br><br>
-        <label for="odor">Odor value:</label>
-        <input type="text" id="odor" name="odor"><br><br>
-        <label for="sulphate">Sulphate value:</label>
-        <input type="text" id="sulphate" name="sulphate"><br><br>
-        <label for="conductivity">Conductivity value:</label>
-        <input type="text" id="conductivity" name="conductivity"><br><br>
-        <label for="chlorine">Chlorine value:</label>
-        <input type="text" id="chlorine" name="chlorine"><br><br>
-        <label for="manganese">Manganese value:</label>
-        <input type="text" id="manganese" name="manganese"><br><br>
-        <label for="total_dissolved_solids">Total Dissolved Solids value:</label>
-        <input type="text" id="total_dissolved_solids" name="total_dissolved_solids"><br><br>
-        <label for="source">Source of Water:</label>
-        <input type="text" id="source" name="source"><br><br>
-        <label for="water_temperature">Water Temperature value:</label>
-        <input type="text" id="water_temperature" name="water_temperature"><br><br>
-        <label for="air_temperature">Air Temperature value:</label>
-        <input type="text" id="air_temperature" name="air_temperature"><br><br>
-        <label for="month">Month:</label>
-        <input type="text" id="month" name="month"><br><br>
-        <label for="date">Date:</label>
-        <input type="text" id="date" name="date"><br><br>
-        <label for="time_of_the_day">Time of the Day:</label>
-        <input type="text" id="time_of_the_day" name="time_of_the_day"><br><br>
-        <input type="submit" value="Predict">
-    </form>
+        <main class="card">
+            <h1>Water Quality Parameters</h1>
+            <p class="subtitle">Enter the 22 water sample measurements below to predict potability.</p>
+
+            <form action="/predict" method="post" class="prediction-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="ph">pH Value (0–14)</label>
+                        <input type="number" id="ph" name="ph" step="any" min="0" max="14" placeholder="e.g. 7.0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="iron">Iron (mg/L)</label>
+                        <input type="number" id="iron" name="iron" step="any" min="0" placeholder="e.g. 0.05" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nitrate">Nitrate (mg/L)</label>
+                        <input type="number" id="nitrate" name="nitrate" step="any" min="0" placeholder="e.g. 5.0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="chloride">Chloride (mg/L)</label>
+                        <input type="number" id="chloride" name="chloride" step="any" min="0" placeholder="e.g. 120.0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lead">Lead (mg/L)</label>
+                        <input type="number" id="lead" name="lead" step="any" min="0" placeholder="e.g. 0.001" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="zinc">Zinc (mg/L)</label>
+                        <input type="number" id="zinc" name="zinc" step="any" min="0" placeholder="e.g. 1.2" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="color">Colour of Water</label>
+                        <select id="color" name="color" required>
+                            <option value="" disabled selected>Select water colour</option>
+                            <option value="Colorless">Colorless</option>
+                            <option value="Near Colorless">Near Colorless</option>
+                            <option value="Faint Yellow">Faint Yellow</option>
+                            <option value="Light Yellow">Light Yellow</option>
+                            <option value="Yellow">Yellow</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="turbidity">Turbidity (NTU)</label>
+                        <input type="number" id="turbidity" name="turbidity" step="any" min="0" placeholder="e.g. 0.5" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fluoride">Fluoride (mg/L)</label>
+                        <input type="number" id="fluoride" name="fluoride" step="any" min="0" placeholder="e.g. 0.8" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="copper">Copper (mg/L)</label>
+                        <input type="number" id="copper" name="copper" step="any" min="0" placeholder="e.g. 0.3" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="odor">Odor (TON)</label>
+                        <input type="number" id="odor" name="odor" step="any" min="0" placeholder="e.g. 1.5" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sulphate">Sulphate (mg/L)</label>
+                        <input type="number" id="sulphate" name="sulphate" step="any" min="0" placeholder="e.g. 100.0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="conductivity">Conductivity (µS/cm)</label>
+                        <input type="number" id="conductivity" name="conductivity" step="any" min="0" placeholder="e.g. 350.0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="chlorine">Chlorine (mg/L)</label>
+                        <input type="number" id="chlorine" name="chlorine" step="any" min="0" placeholder="e.g. 2.5" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="manganese">Manganese (mg/L)</label>
+                        <input type="number" id="manganese" name="manganese" step="any" min="0" placeholder="e.g. 0.02" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="total_dissolved_solids">Total Dissolved Solids (mg/L)</label>
+                        <input type="number" id="total_dissolved_solids" name="total_dissolved_solids" step="any" min="0" placeholder="e.g. 250.0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="source">Source of Water</label>
+                        <select id="source" name="source" required>
+                            <option value="" disabled selected>Select water source</option>
+                            <option value="Aquifer">Aquifer</option>
+                            <option value="Ground">Ground</option>
+                            <option value="Lake">Lake</option>
+                            <option value="Reservoir">Reservoir</option>
+                            <option value="River">River</option>
+                            <option value="Spring">Spring</option>
+                            <option value="Stream">Stream</option>
+                            <option value="Well">Well</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="water_temperature">Water Temperature (°C)</label>
+                        <input type="number" id="water_temperature" name="water_temperature" step="any" placeholder="e.g. 18.5" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="air_temperature">Air Temperature (°C)</label>
+                        <input type="number" id="air_temperature" name="air_temperature" step="any" placeholder="e.g. 24.0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="month">Month</label>
+                        <select id="month" name="month" required>
+                            <option value="" disabled selected>Select month</option>
+                            <option value="January">January</option>
+                            <option value="February">February</option>
+                            <option value="March">March</option>
+                            <option value="April">April</option>
+                            <option value="May">May</option>
+                            <option value="June">June</option>
+                            <option value="July">July</option>
+                            <option value="August">August</option>
+                            <option value="September">September</option>
+                            <option value="October">October</option>
+                            <option value="November">November</option>
+                            <option value="December">December</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Day of Month (1–31)</label>
+                        <input type="number" id="date" name="date" step="1" min="1" max="31" placeholder="e.g. 15" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="time_of_the_day">Hour of Day (0–23)</label>
+                        <input type="number" id="time_of_the_day" name="time_of_the_day" step="1" min="0" max="23" placeholder="e.g. 14" required>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <input type="submit" value="Predict Water Potability" class="btn-primary">
+                </div>
+            </form>
+        </main>
+    </div>
 </body>
 </html>
