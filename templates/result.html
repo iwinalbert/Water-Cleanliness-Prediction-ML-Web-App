@@ -1,16 +1,26 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Water Cleanliness Prediction Result</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+<body style="background-image: url('{{ url_for('static', filename='ddd.png') }}');">
+    <div class="page-wrapper">
+        <header class="brand-header">
+            <img class="brand-logo" src="{{ url_for('static', filename='wail.png') }}" alt="Water Cleanliness Prediction Logo">
+        </header>
 
-<body style="background-image: url('{{ url_for('static', filename='ddd.png') }}')">
-    <div style="text-align:left;"><img style="width: 35em;" src="{{ url_for('static', filename='wail.png') }}"></div>
-</body>
-
-<body>
-    <h1>Prediction Result</h1>
-    <p>The predicted water cleanliness is: {{ prediction }}</p>
+        <main class="card result-card">
+            <h1>Prediction Result</h1>
+            <p class="result-badge {% if prediction == 'drinkable water' %}status-drinkable{% else %}status-not-drinkable{% endif %}">
+                The predicted water cleanliness is: <strong>{{ prediction }}</strong>
+            </p>
+            <div class="form-actions">
+                <a href="{{ url_for('index') }}" class="btn-secondary">Check Another Sample</a>
+            </div>
+        </main>
+    </div>
 </body>
 </html>
